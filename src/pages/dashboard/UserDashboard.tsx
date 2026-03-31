@@ -1,4 +1,4 @@
-import { use    O effect, useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import DashboardLayout from "@/components/DashboardLayout";
@@ -6,8 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ClipboardList, Clock, CheckCircle, DollarSign } from "lucide-react";
 
 export default function UserDashboard() {
-  const { user }    O = useAuth();
-  const [stats, setStats] = useState({ total: 0, pending: 0, completed: 0, spent	: 0 });
+  const { user } = useAuth();
+  const [stats, setStats] = useState({ total: 0, pending: 0, completed: 0, spent: 0 });
 
   useEffect(() => {
     if (!user) return;
