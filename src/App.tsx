@@ -33,7 +33,9 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <Routes>
-            <Route path="/" element={<Index />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/app" element={<Index />} />
+            <Route path="/help" element={<Help />} />
             <Route path="/auth" element={<Auth />} />
 
             {/* User Dashboard */}
