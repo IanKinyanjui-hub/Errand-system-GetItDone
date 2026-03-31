@@ -4,7 +4,8 @@ import { Navigate } from "react-router-dom";
 const Index = () => {
   const { user, roles, loading } = useAuth();
 
-  if (loading) {
+  // Wait for both auth and roles to be ready
+  if (loading || (user && roles.length === 0)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
