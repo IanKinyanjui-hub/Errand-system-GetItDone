@@ -31,9 +31,10 @@ export default function BrowseErrands() {
     const { error } = await supabase
       .from("errands")
       .update({ runner_id: user.id, status: "accepted" as const })
-      .eq("id", errandId);
+      .eq("id", errandId)
+      .eq("status", "pending");
     if (error) {
-      toast.error("Failed to accept errand");
+      toast.error("Failed to accept errand: " + error.message);
     } else {
       toast.success("Errand accepted!");
       fetchErrands();
