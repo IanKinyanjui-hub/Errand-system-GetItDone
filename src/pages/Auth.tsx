@@ -32,7 +32,7 @@ export default function Auth() {
     try {
       await signIn(loginEmail, loginPassword);
       toast.success("Welcome back!");
-      navigate("/");
+      navigate("/app");
     } catch (err: any) {
       toast.error(err.message);
     } finally {
