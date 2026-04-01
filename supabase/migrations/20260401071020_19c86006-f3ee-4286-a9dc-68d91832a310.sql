@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN gov_id text DEFAULT NULL;
