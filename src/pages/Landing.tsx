@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
-import { PackageCheck, UserRound, Zap, Shield, ArrowRight } from "lucide-react";
+import { PackageCheck, UserRound, Zap, Shield, ArrowRight, HelpCircle, X, MapPin, CreditCard, Clock } from "lucide-react";
 
 export default function Landing() {
   const { user, roles } = useAuth();
+  const [showHelp, setShowHelp] = useState(false);
 
   const getDashboardLink = () => {
     if (!user) return "/auth";
@@ -14,12 +16,15 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Navbar */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto flex items-center justify-between h-16 px-4">
           <Link to="/" className="text-2xl font-bold text-primary">ErrandPro</Link>
           <div className="flex items-center gap-3">
+            <Button variant="ghost" size="sm" onClick={() => setShowHelp(!showHelp)}>
+              <HelpCircle className="h-4 w-4 mr-1" /> Help
+            </Button>
             {user ? (
               <Button asChild>
                 <Link to={getDashboardLink()}>Go to Dashboard <ArrowRight className="ml-2 h-4 w-4" /></Link>
@@ -37,6 +42,30 @@ export default function Landing() {
           </div>
         </div>
       </header>
+
+      {/* Help Panel */}
+      {showHelp && (
+        <div className="border-b bg-muted/50">
+          <div className="container mx-auto px-4 py-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-foreground">About ErrandPro</h3>
+              <Button variant="ghost" size="sm" onClick={() => setShowHelp(false)}>
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6 text-sm text-muted-foreground">
+              <div>
+                <h4 className="font-medium text-foreground mb-2">Who We Are</h4>
+                <p>ErrandPro is a trusted platform that connects people who need errands done with verified runners in their area. We make everyday tasks simple, fast, and reliable.</p>
+              </div>
+              <div>
+                <h4 className="font-medium text-foreground mb-2">Need Help?</h4>
+                <p>If you have questions about using the platform, signing up, or payments, reach out to our support team at <span className="text-primary">support@errandpro.com</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="container mx-auto px-4 py-20 md:py-32 text-center">
@@ -88,9 +117,53 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t py-8">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} ErrandPro. All rights reserved.
+      <footer className="border-t bg-muted/30 mt-auto">
+        <div className="container mx-auto px-4 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {/* Brand */}
+            <div className="md:col-span-1">
+              <h3 className="text-lg font-bold text-foreground mb-3">ErrandPro</h3>
+              <p className="text-sm text-muted-foreground">
+                Your trusted platform for getting everyday errands done quickly, safely, and affordably.
+              </p>
+            </div>
+
+            {/* About */}
+            <div>
+              <h4 className="font-semibold text-foreground mb-3">About</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>Our Mission</li>
+                <li>How It Works</li>
+                <li>Trust & Safety</li>
+                <li>Careers</li>
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <h4 className="font-semibold text-foreground mb-3">Services</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-center gap-2"><MapPin className="h-3 w-3" /> Local Deliveries</li>
+                <li className="flex items-center gap-2"><PackageCheck className="h-3 w-3" /> Shopping & Pickups</li>
+                <li className="flex items-center gap-2"><Clock className="h-3 w-3" /> On-Demand Tasks</li>
+                <li className="flex items-center gap-2"><CreditCard className="h-3 w-3" /> Secure Payments</li>
+              </ul>
+            </div>
+
+            {/* Contact */}
+            <div>
+              <h4 className="font-semibold text-foreground mb-3">Contact</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>support@errandpro.com</li>
+                <li>+254 700 000 000</li>
+                <li>Nairobi, Kenya</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t mt-8 pt-6 text-center text-xs text-muted-foreground">
+            © {new Date().getFullYear()} ErrandPro. All rights reserved.
+          </div>
         </div>
       </footer>
     </div>
