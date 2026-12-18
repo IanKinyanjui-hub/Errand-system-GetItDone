@@ -23,8 +23,10 @@ export type Database = {
           id: string
           location: string | null
           runner_id: string | null
+          stage_updated_at: string | null
           status: Database["public"]["Enums"]["errand_status"]
           title: string
+          tracking_stage: Database["public"]["Enums"]["tracking_stage"]
           updated_at: string
           user_id: string
         }
@@ -36,8 +38,10 @@ export type Database = {
           id?: string
           location?: string | null
           runner_id?: string | null
+          stage_updated_at?: string | null
           status?: Database["public"]["Enums"]["errand_status"]
           title: string
+          tracking_stage?: Database["public"]["Enums"]["tracking_stage"]
           updated_at?: string
           user_id: string
         }
@@ -49,8 +53,10 @@ export type Database = {
           id?: string
           location?: string | null
           runner_id?: string | null
+          stage_updated_at?: string | null
           status?: Database["public"]["Enums"]["errand_status"]
           title?: string
+          tracking_stage?: Database["public"]["Enums"]["tracking_stage"]
           updated_at?: string
           user_id?: string
         }
@@ -136,6 +142,60 @@ export type Database = {
         }
         Relationships: []
       }
+      runner_verifications: {
+        Row: {
+          about: string | null
+          area: string
+          created_at: string
+          full_name: string
+          id: string
+          id_document_path: string | null
+          national_id: string
+          phone: string
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["verification_status"]
+          updated_at: string
+          user_id: string
+          vehicle_type: string
+        }
+        Insert: {
+          about?: string | null
+          area: string
+          created_at?: string
+          full_name: string
+          id?: string
+          id_document_path?: string | null
+          national_id: string
+          phone: string
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["verification_status"]
+          updated_at?: string
+          user_id: string
+          vehicle_type?: string
+        }
+        Update: {
+          about?: string | null
+          area?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          id_document_path?: string | null
+          national_id?: string
+          phone?: string
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["verification_status"]
+          updated_at?: string
+          user_id?: string
+          vehicle_type?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -166,6 +226,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_verified_runner: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "user" | "runner" | "admin"
@@ -176,6 +240,13 @@ export type Database = {
         | "completed"
         | "cancelled"
       payment_status: "pending" | "completed" | "failed" | "refunded"
+      tracking_stage:
+        | "not_started"
+        | "started"
+        | "on_the_way"
+        | "almost_there"
+        | "arrived"
+      verification_status: "pending" | "approved" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -312,6 +383,14 @@ export const Constants = {
         "cancelled",
       ],
       payment_status: ["pending", "completed", "failed", "refunded"],
+      tracking_stage: [
+        "not_started",
+        "started",
+        "on_the_way",
+        "almost_there",
+        "arrived",
+      ],
+      verification_status: ["pending", "approved", "rejected"],
     },
   },
 } as const

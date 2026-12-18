@@ -8,12 +8,13 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { PackageCheck, UserRound, Home } from "lucide-react";
+import { PackageCheck, UserRound, Home, IdCard } from 'lucide-react';
 
 type AppRole = "user" | "runner" | "admin";
 
 export default function Auth() {
-  const { signIn, signUp } = useAuth();
+  // 1. Extracted user and roles from useAuth
+  const { signIn, signUp, user, roles } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
@@ -28,7 +29,20 @@ export default function Auth() {
   const [signupPassword, setSignupPassword] = useState("");
   const [signupName, setSignupName] = useState("");
   const [signupRole, setSignupRole] = useState<AppRole>("user");
-  const [signupGovId, setSignupGovId] = useState("");
+  const [signupOrgId, setSignupOrgId] = useState("");
+
+  // 2. Added the routing effect right here at the top level
+  useEffect(() => {
+    if (user && roles && roles.length > 0) {
+      if (roles.includes("runner")) {
+        navigate("/runner");
+      } else if (roles.includes("admin")) {
+        navigate("/admin");
+      } else {
+        navigate("/dashboard");
+      }
+    }
+  }, [user, roles, navigate]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,9 +50,12 @@ export default function Auth() {
     try {
       await signIn(loginEmail, loginPassword);
       toast.success("Welcome back!");
-      navigate("/");
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err: unknown) { // 3. Fixed TypeScript 'any' error
+      if (err instanceof Error) {
+        toast.error(err.message);
+      } else {
+        toast.error("An unexpected error occurred during login.");
+      }
     } finally {
       setLoading(false);
     }
@@ -46,25 +63,27 @@ export default function Auth() {
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (signupRole === "runner" && !signupGovId.trim()) {
-      toast.error("Government ID is required for runners.");
+    if (signupRole === "runner" && !signupOrgId.trim()) {
+      toast.error("National ID is required for runners.");
       return;
     }
     setLoading(true);
     try {
       await signUp(signupEmail, signupPassword, signupName, signupRole);
       // If runner, save gov_id to profile after signup
-      if (signupRole === "runner" && signupGovId.trim()) {
-        // We'll update the profile once the user confirms email and logs in
-        // Store gov_id in user metadata for now
+      if (signupRole === "runner" && signupOrgId.trim()) {
         const { data } = await supabase.auth.getUser();
         if (data.user) {
-          await supabase.from("profiles").update({ gov_id: signupGovId.trim() }).eq("user_id", data.user.id);
+          await supabase.from("profiles").update({ gov_id: signupOrgId.trim() }).eq("user_id", data.user.id);
         }
       }
       toast.success("Account created! Check your email to confirm.");
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err: unknown) { // 3. Fixed TypeScript 'any' error
+      if (err instanceof Error) {
+        toast.error(err.message);
+      } else {
+        toast.error("An unexpected error occurred during signup.");
+      }
     } finally {
       setLoading(false);
     }
@@ -89,7 +108,7 @@ export default function Auth() {
       <div className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-foreground">ErrandPro</h1>
+            <h1 className="text-3xl font-bold text-foreground">GetItDone</h1>
             <p className="text-muted-foreground mt-2">Get your errands done, fast.</p>
           </div>
 
@@ -126,7 +145,7 @@ export default function Auth() {
                 <form onSubmit={handleSignup}>
                   <CardHeader>
                     <CardTitle>Create account</CardTitle>
-                    <CardDescription>Join ErrandPro today</CardDescription>
+                    <CardDescription>Join GetItDone today</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="space-y-2">
@@ -163,15 +182,15 @@ export default function Auth() {
                       </div>
                     </div>
 
-                    {/* Gov ID field for runners */}
+                    {/* Org ID field for runners */}
                     {signupRole === "runner" && (
                       <div className="space-y-2">
-                        <Label htmlFor="signup-gov-id">Government ID (Go ID)</Label>
+                        <Label htmlFor="signup-gov-id">National IdCard (Nat ID)</Label>
                         <Input
                           id="signup-gov-id"
-                          placeholder="Enter your Government ID number"
-                          value={signupGovId}
-                          onChange={(e) => setSignupGovId(e.target.value)}
+                          placeholder="Enter your National IdCard number"
+                          value={signupOrgId}
+                          onChange={(e) => setSignupOrgId(e.target.value)}
                           required
                         />
                         <p className="text-xs text-muted-foreground">Required for runner verification</p>

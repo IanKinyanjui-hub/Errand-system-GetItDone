@@ -4,7 +4,7 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   LayoutDashboard, PlusCircle, CreditCard, ClipboardList,
-  Users, Settings, LogOut, PackageCheck, MapPin
+  Users, Settings, LogOut, PackageCheck, MapPin, ShieldCheck
 } from "lucide-react";
 
 interface DashboardLayoutProps {
@@ -23,11 +23,13 @@ const runnerNav = [
   { to: "/runner", label: "Dashboard", icon: LayoutDashboard },
   { to: "/runner/browse", label: "Browse Errands", icon: MapPin },
   { to: "/runner/my-tasks", label: "My Tasks", icon: ClipboardList },
+  { to: "/runner/verify", label: "Verification", icon: ShieldCheck },
 ];
 
 const adminNav = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard },
   { to: "/admin/users", label: "Users", icon: Users },
+  { to: "/admin/verifications", label: "Verify Runners", icon: ShieldCheck },
   { to: "/admin/errands", label: "All Errands", icon: ClipboardList },
   { to: "/admin/payments", label: "Payments", icon: CreditCard },
 ];
@@ -54,7 +56,7 @@ export default function DashboardLayout({ children, title }: DashboardLayoutProp
       {/* Sidebar */}
       <aside className="w-64 bg-sidebar-background text-sidebar-foreground flex flex-col border-r border-sidebar-border hidden md:flex">
         <div className="p-6">
-          <h2 className="text-xl font-bold text-sidebar-primary-foreground">ErrandPro</h2>
+          <h2 className="text-xl font-bold text-green-600">GetItDone</h2>
           <p className="text-sm text-sidebar-foreground/60 mt-1">{user?.email}</p>
         </div>
 

@@ -1,1 +1,3 @@
-project_id = "igyzvjbifhrfoddhnryd"
+project_id = "ospgftwfpgeqfjqpyuzg"
+[functions.mpesa-callback]
+verify_jwt = false

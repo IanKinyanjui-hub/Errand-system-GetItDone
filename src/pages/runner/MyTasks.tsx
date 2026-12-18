@@ -5,6 +5,8 @@ import DashboardLayout from "@/components/DashboardLayout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import StatusBadge from "@/components/StatusBadge";
+import ErrandTracker from "@/components/ErrandTracker";
+import { getNextStage } from "@/lib/errandStages";
 import { MapPin, DollarSign } from "lucide-react";
 import { toast } from "sonner";
 import type { Tables } from "@/integrations/supabase/types";
@@ -12,10 +14,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 type ErrandStatus = Database["public"]["Enums"]["errand_status"];
 
-const nextStatus: Partial<Record<ErrandStatus, { label: string; next: ErrandStatus }>> = {
-  accepted: { label: "Start Working", next: "in_progress" },
-  in_progress: { label: "Mark Complete", next: "completed" },
-};
+type Errand = Tables<"errands">;
 
 export default function MyTasks() {
   const { user } = useAuth();
@@ -35,15 +34,26 @@ export default function MyTasks() {
 
   useEffect(() => { fetchTasks(); }, [user]);
 
-  const updateStatus = async (id: string, status: ErrandStatus) => {
-    const { error } = await supabase.from("errands").update({ status }).eq("id", id);
+  const updateErrand = async (id: string, changes: Partial<Pick<Errand, "status" | "tracking_stage">>) => {
+    const { error } = await supabase.from("errands").update(changes).eq("id", id);
     if (error) {
-      toast.error("Failed to update status");
+      toast.error("Failed to update: " + error.message);
     } else {
-      toast.success("Status updated!");
+      toast.success("Updated!");
       fetchTasks();
     }
   };
+
+  // accepted -> in_progress (+ stage "started")
+  const startWorking = (id: string) =>
+    updateErrand(id, { status: "in_progress" as ErrandStatus, tracking_stage: "started" });
+  // in_progress: advance the stage one step at a time
+  const advanceStage = (errand: Errand) => {
+    const next = getNextStage(errand.tracking_stage);
+    if (next) updateErrand(errand.id, { tracking_stage: next.value });
+  };
+  // allowed only once the runner has arrived
+  const markComplete = (id: string) => updateErrand(id, { status: "completed" as ErrandStatus });
 
   return (
     <DashboardLayout title="My Tasks">
@@ -56,7 +66,7 @@ export default function MyTasks() {
       ) : (
         <div className="grid gap-4">
           {errands.map((errand) => {
-            const action = nextStatus[errand.status];
+            const nextStage = getNextStage(errand.tracking_stage);
             return (
               <Card key={errand.id}>
                 <CardContent className="p-4">
@@ -78,12 +88,27 @@ export default function MyTasks() {
                         )}
                       </div>
                     </div>
-                    {action && (
-                      <Button onClick={() => updateStatus(errand.id, action.next)} size="sm">
-                        {action.label}
-                      </Button>
-                    )}
+                    <div className="flex flex-col gap-2 ml-4">
+                      {errand.status === "accepted" && (
+                        <Button onClick={() => startWorking(errand.id)} size="sm">
+                          Start Working
+                        </Button>
+                      )}
+                      {errand.status === "in_progress" && nextStage && (
+                        <Button onClick={() => advanceStage(errand)} size="sm">
+                          {nextStage.actionLabel}
+                        </Button>
+                      )}
+                      {errand.status === "in_progress" && errand.tracking_stage === "arrived" && (
+                        <Button onClick={() => markComplete(errand.id)} size="sm" variant="secondary">
+                          Mark Complete
+                        </Button>
+                      )}
+                    </div>
                   </div>
+                  {(errand.status === "accepted" || errand.status === "in_progress" || errand.status === "completed") && (
+                    <ErrandTracker stage={errand.tracking_stage} updatedAt={errand.stage_updated_at} />
+                  )}
                 </CardContent>
               </Card>
             );

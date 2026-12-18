@@ -20,7 +20,7 @@ export default function Landing() {
       {/* Navbar */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto flex items-center justify-between h-16 px-4">
-          <Link to="/" className="text-2xl font-bold text-primary">ErrandPro</Link>
+  <Link to="/" className="text-2xl font-bold text-primary">GetItDone</Link>
           <div className="flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={() => setShowHelp(!showHelp)}>
               <HelpCircle className="h-4 w-4 mr-1" /> Help
@@ -48,7 +48,7 @@ export default function Landing() {
         <div className="border-b bg-muted/50">
           <div className="container mx-auto px-4 py-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-foreground">About ErrandPro</h3>
+              <h3 className="text-lg font-semibold text-foreground">About GetItDone</h3>
               <Button variant="ghost" size="sm" onClick={() => setShowHelp(false)}>
                 <X className="h-4 w-4" />
               </Button>
@@ -56,34 +56,54 @@ export default function Landing() {
             <div className="grid md:grid-cols-2 gap-6 text-sm text-muted-foreground">
               <div>
                 <h4 className="font-medium text-foreground mb-2">Who We Are</h4>
-                <p>ErrandPro is a trusted platform that connects people who need errands done with verified runners in their area. We make everyday tasks simple, fast, and reliable.</p>
+                <p>GetItDone is a trusted platform that connects people who need errands done with verified runners in their area. We make everyday tasks simple, fast, and reliable.</p>
               </div>
               <div>
                 <h4 className="font-medium text-foreground mb-2">Need Help?</h4>
-                <p>If you have questions about using the platform, signing up, or payments, reach out to our support team at <span className="text-primary">support@errandpro.com</span>.</p>
+                <p>If you have questions about using the platform, signing up, or payments, reach out to our support team at <span className="text-primary">getitdonesupport@gmail.com</span>.</p>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* Hero */}
-      <section className="container mx-auto px-4 py-20 md:py-32 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground max-w-3xl mx-auto">
-          Get your errands done, <span className="text-primary">fast.</span>
-        </h1>
-        <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-          Post errands, find trusted runners, and get things done. ErrandPro connects people who need help with reliable runners in their area.
-        </p>
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" asChild>
-            <Link to="/auth?tab=signup">Post an Errand <ArrowRight className="ml-2 h-4 w-4" /></Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link to="/auth?tab=signup">Become a Runner</Link>
-          </Button>
-        </div>
-      </section>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+
+  {/* BACKGROUND IMAGE */}
+  <div
+    className="absolute inset-0 w-full h-full bg-cover bg-center"
+    style={{
+      backgroundImage: "url('/images/instagram.jpg')",
+      backgroundPosition: "center center",
+    }}
+  />
+
+  {/* OVERLAY */}
+  <div className="absolute inset-0 bg-black/60" />
+
+  {/* CONTENT */}
+  <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
+    <h1 className="text-4xl md:text-6xl font-bold text-white">
+      Get your errands done, <span className="text-primary">fast.</span>
+    </h1>
+
+    <p className="mt-6 text-lg md:text-xl text-gray-200">
+      Post errands, find trusted runners, and get things done. GetItDone connects people who need help with reliable runners in their area.
+    </p>
+
+    <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+      <Button size="lg" asChild>
+        <Link to="/auth?tab=signup">
+          Post an Errand <ArrowRight className="ml-2 h-4 w-4" />
+        </Link>
+      </Button>
+
+      <Button size="lg" variant="outline" asChild>
+        <Link to="/auth?tab=signup">Become a Runner</Link>
+      </Button>
+    </div>
+  </div>
+</section>
 
       {/* Features */}
       <section className="container mx-auto px-4 py-16 md:py-24">
@@ -111,7 +131,7 @@ export default function Landing() {
           <Shield className="h-10 w-10 text-primary mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-foreground mb-3">Trusted & Verified Runners</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            All runners are verified with a government ID before they can accept errands, ensuring safety and accountability.
+            All runners are verified with a Organization ID before they can accept errands, ensuring safety and accountability.
           </p>
         </div>
       </section>
@@ -122,7 +142,7 @@ export default function Landing() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand */}
             <div className="md:col-span-1">
-              <h3 className="text-lg font-bold text-foreground mb-3">ErrandPro</h3>
+              <h3 className="text-lg font-bold text-foreground mb-3">GetItDone</h3>
               <p className="text-sm text-muted-foreground">
                 Your trusted platform for getting everyday errands done quickly, safely, and affordably.
               </p>
@@ -154,7 +174,7 @@ export default function Landing() {
             <div>
               <h4 className="font-semibold text-foreground mb-3">Contact</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>support@errandpro.com</li>
+                <li>GetItDone@gmail.com</li>
                 <li>+254 700 000 000</li>
                 <li>Nairobi, Kenya</li>
               </ul>
@@ -162,7 +182,7 @@ export default function Landing() {
           </div>
 
           <div className="border-t mt-8 pt-6 text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} ErrandPro. All rights reserved.
+            © {new Date().getFullYear()} GetItDone. All rights reserved.
           </div>
         </div>
       </footer>
